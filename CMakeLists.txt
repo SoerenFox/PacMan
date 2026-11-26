@@ -12,31 +12,40 @@ FetchContent_Declare(
   DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 
-set(BUILD_EXAMPLES OFF)
-set(BUILD_GAMES OFF)
+set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(BUILD_GAMES OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(raylib)
 
 add_executable(PacMan
-  main.cpp
-  Game.cpp
-  Entity.cpp
-  Pacman.cpp
-  Ghost.cpp
-  Blinky.cpp
-  Pinky.cpp
-  Inky.cpp
-  Clyde.cpp
-  Map.cpp
-  Leaderboard.cpp
-  Display.cpp
-  Audio.cpp
+  Core/Src/main.cpp
+  Core/Src/Config.cpp
+  Core/Src/Game.cpp
+  Core/Src/Map.cpp
+  Core/Src/Audio.cpp
+  Core/Src/Leaderboard.cpp
+  Core/Src/Display.cpp
+  Core/Src/Entity.cpp
+  Core/Src/Ghost.cpp
+  Core/Src/Pacman.cpp
+)
+
+target_include_directories(PacMan PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/Core/Inc
 )
 
 target_link_libraries(PacMan PRIVATE raylib)
 
-add_custom_command(TARGET PacMan PRE_BUILD
-  COMMAND ${CMAKE_COMMAND} -E copy_directory
-  "${CMAKE_SOURCE_DIR}/sounds"
-  "$<TARGET_FILE_DIR:PacMan>/sounds")
+# Warnings (helps a lot early)
+if (MSVC)
+  target_compile_options(PacMan PRIVATE /W4)
+else()
+  target_compile_options(PacMan PRIVATE -Wall -Wextra -Wpedantic)
+endif()
 
+# Copy Assets next to the exe (so relative asset paths work)
+add_custom_command(TARGET PacMan POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory
+          ${CMAKE_CURRENT_SOURCE_DIR}/Assets
+          $<TARGET_FILE_DIR:PacMan>/Assets
+)
