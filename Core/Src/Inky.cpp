@@ -1,7 +1,7 @@
 #include "Inky.h"
 
 // Constructor: Initializes Inky with position, radius, and speed
-Inky::Inky(Vector2 startPos, float radius, float speed) : Ghost(startPos, radius, speed, SKYBLUE) {}
+Inky::Inky(Vector2 startPos, float radius, float speed, Audio* audio) : Ghost(startPos, radius, speed, SKYBLUE, audio) {}
 
 // Returns the target position for Inky (uses Pacman and Blinky positions)
 Vector2 Inky::getTarget(Vector2 pacmanPosition, Direction direction, Vector2 blinkyPosition) {

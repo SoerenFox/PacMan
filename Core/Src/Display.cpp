@@ -11,7 +11,7 @@
 #include <string>
 
 // Constructor: Initializes the Display class and its sounds
-Display::Display(){}
+Display::Display(Audio* audio) : audio(audio) {}
 
 // Draws a button at the given position, handles mouse and key interaction, and updates the game state if pressed
 void Display::button(GameState& gameState, GameState setState, float y, const char* title, int pressedKey){
@@ -32,7 +32,7 @@ void Display::button(GameState& gameState, GameState setState, float y, const ch
 
 // Draws a volume slider and allows the user to adjust the audio volume interactively
 void Display::soundSlider(float sliderY, const char* label) {
-  float currentVolume = audio.getVolume();
+  float currentVolume = audio->isMute() ? 0 : audio->getVolume();
   float sliderX = 150 * 1.4, sliderW = 320 * 1.4, sliderH = 12 * 1.4;
   float knobRadius = 18 * 1.4;
   sliderY += 38 * 1.4;
@@ -55,7 +55,7 @@ void Display::soundSlider(float sliderY, const char* label) {
       float newVolume = (mouse.x - sliderX) / sliderW;
       if (newVolume < 0) newVolume = 0;
       if (newVolume > 1) newVolume = 1;
-      audio.setVolume(newVolume);
+      audio->setVolume(newVolume);
     } else {
       dragging = false;
     }
@@ -137,19 +137,13 @@ void Display::muteButton(float y, const char* title){
   DrawText(title, buttonRect.x + (buttonRect.width - textWidth) / 2, buttonRect.y + (buttonRect.height - fontsize) / 2, fontsize, buttonColor);
 
   if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON) && CheckCollisionPointRec(GetMousePosition(), buttonRect) || IsKeyPressed(KEY_M)){
-    if (audio.getVolume() == 0){
-      audio.setVolume(0.5f);
-    } else {
-      audio.setVolume(0.0f);
-    }
+    audio->toggleMute();
   }
 }
 
 // Shows the start menu, draws menu buttons, and handles menu navigation and hover effects
 void Display::startMenu(GameState& gameState){
-  if (!IsSoundReady(startSound)) startSound = LoadSound("sounds/start.mp3");
-  SetSoundVolume(startSound, audio.getVolume());
-  PlaySound(startSound);
+  audio->playSound("start");
   while((gameState == GameState::MENU) && !WindowShouldClose()) {
     BeginDrawing();
     ClearBackground(BLACK);
@@ -205,14 +199,14 @@ void Display::startMenu(GameState& gameState){
     button(gameState, GameState::SETTINGS, height += 80 * 1.4, "Settings", KeyboardKey::KEY_S);
     button(gameState, GameState::QUIT, height += 140 * 1.4, "Quit", KeyboardKey::KEY_Q);
 
-    Pacman pacman({static_cast<float>(360 * 1.4f - xMax), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f);
+    Pacman pacman({static_cast<float>(360 * 1.4f - xMax), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f, audio);
     pacmanHovered ? pacman.draw() : DrawCircleSector({360 * 1.4f - xMax, (float)yPos}, radius, 20, 340, 60, YELLOW);
 
     // Draw ghosts using their draw() methods, but keep them stationary and facing left
-    Clyde clyde({static_cast<float>(ghostCenters[0]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f);
-    Inky inky({static_cast<float>(ghostCenters[1]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f);
-    Pinky pinky({static_cast<float>(ghostCenters[2]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f);
-    Blinky blinky({static_cast<float>(ghostCenters[3]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f);
+    Clyde clyde({static_cast<float>(ghostCenters[0]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f, audio);
+    Inky inky({static_cast<float>(ghostCenters[1]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f, audio);
+    Pinky pinky({static_cast<float>(ghostCenters[2]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f, audio);
+    Blinky blinky({static_cast<float>(ghostCenters[3]), static_cast<float>(yPos)}, static_cast<float>(radius), 0.0f, audio);
     clyde.setCurrentDirection(Direction::LEFT);
     inky.setCurrentDirection(Direction::LEFT);
     pinky.setCurrentDirection(Direction::LEFT);
@@ -274,14 +268,10 @@ void Display::leaderboard(GameState& gameState, const std::vector<Score>& scores
 
 // Draws the end screen (win/lose), displays the final score, and provides options to restart or return to menu
 void Display::drawEnd(GameState& gameState, const char* title, const Score score){
-  if (!IsSoundReady(winSound)) winSound = LoadSound("sounds/take_on_me_small.mp3");
-  if (!IsSoundReady(deathSound)) deathSound = LoadSound("sounds/death.mp3");
   if (gameState == GameState::WON) {
-    SetSoundVolume(winSound, audio.getVolume());
-    PlaySound(winSound);
+    audio->playSound("win");
   } else if (gameState == GameState::LOST) {
-    SetSoundVolume(deathSound, audio.getVolume());
-    PlaySound(deathSound);
+    audio->playSound("death");
   }
   while((gameState == GameState::WON || gameState == GameState::LOST) && !WindowShouldClose()) {
     BeginDrawing();

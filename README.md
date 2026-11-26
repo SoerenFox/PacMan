@@ -24,33 +24,44 @@ The skeleton intentionally avoids heavy abstractions or frameworks and focuses o
 ```text
 .
 ├── Assets
-│   ├── Audio
-│   │   ├── credit.wav
-│   │   ├── death.mp3
-│   │   ├── regsiren.mp3
-│   │   ├── siren_1.wav
-│   │   ├── start.mp3
-│   │   └── take_on_me_small.mp3
-│   └── Images
-│       └── .gitkeep
+│   └── Audio
+│       ├── credit.wav
+│       ├── death.mp3
+│       ├── regsiren.mp3
+│       ├── siren_1.wav
+│       ├── start.mp3
+│       └── take_on_me_small.mp3
 ├── Core
 │   ├── Inc
 │   │   ├── Audio.h
-│   │   ├── Config.h
+│   │   ├── Blinky.h
+│   │   ├── Clyde.h
+│   │   ├── Display.h
+│   │   ├── Entity.h
 │   │   ├── Game.h
 │   │   ├── GameState.h
+│   │   ├── Ghost.h
+│   │   ├── Inky.h
 │   │   ├── Leaderboard.h
-│   │   └── Map.h
+│   │   ├── Map.h
+│   │   ├── Pacman.h
+│   │   └── Pinky.h
 │   └── Src
 │       ├── Audio.cpp
-│       ├── Config.cpp
+│       ├── Blinky.cpp
+│       ├── Clyde.cpp
+│       ├── Display.cpp
+│       ├── Entity.cpp
 │       ├── Game.cpp
+│       ├── Ghost.cpp
+│       ├── Inky.cpp
 │       ├── Leaderboard.cpp
 │       ├── main.cpp
-│       └── Map.cpp
+│       ├── Map.cpp
+│       ├── Pacman.cpp
+│       └── Pinky.cpp
 ├── Scripts
 │   └── update-structure.ps1
-├── .gitignore
 ├── CMakeLists.txt
 ├── LICENSE
 └── README.md
@@ -112,3 +123,4 @@ You are free to use, modify, and redistribute it for personal or commercial proj
 This skeleton is intentionally minimal and meant to be extended.
 
 Use it as a foundation, not a framework.
+

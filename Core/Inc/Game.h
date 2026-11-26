@@ -17,15 +17,13 @@
 #define LEADERBOARD_PATH "leaderboard.txt"
 
 class Game {
-  
+  Audio audio;
   Map map;
   Pacman pacman;
   std::vector<Ghost*> ghosts;
   Leaderboard leaderboard;
   Display display;
   GameState gameState;
-  Audio audio;
-  float volume; 
 
   void checkEnd(Score &currentScore);
   void gameLoop(Score &currentScore);

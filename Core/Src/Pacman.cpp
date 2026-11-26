@@ -10,7 +10,7 @@
 #include <ctime>
 
 // Constructor: Initializes Pacman with position, radius, speed
-Pacman::Pacman(Vector2 startPos, float radius, float speed) : Entity(startPos, radius, speed) {}
+Pacman::Pacman(Vector2 startPos, float radius, float speed, Audio* audio) : Entity(startPos, radius, speed), audio(audio) {}
 
 // Handles keyboard input to set Pacman's desired direction
 void Pacman::handleInput(){
@@ -22,7 +22,6 @@ void Pacman::handleInput(){
 
 // Updates Pacman's position, handles coin/fruit collection and sound
 void Pacman::update(int map[21][21], int tileSize, Score &score){
-  if (!IsSoundReady(credit)) credit = LoadSound("sounds/credit.wav");
   handleInput();
 
   bool isAligned = (fmod(position.x - tileSize / 2.0f, tileSize) == 0) && (fmod(position.y - tileSize / 2.0f, tileSize) == 0); // %  5/3=1 R:2 -> 5%3=2 
@@ -33,14 +32,12 @@ void Pacman::update(int map[21][21], int tileSize, Score &score){
   if (static_cast<TileType>(map[tileY][tileX]) == TileType::Coin) {
     map[tileY][tileX] = static_cast<int>(TileType::Empty);
     score.points += 10;
-    SetSoundVolume(credit, audio.getVolume());
-    PlaySound(credit);
+    audio->playSound("credit");
   }
   else if (static_cast<TileType>(map[tileY][tileX]) == TileType::Fruit) {
     map[tileY][tileX] = static_cast<int>(TileType::Empty);
     score.points += 100;
-    SetSoundVolume(credit, audio.getVolume());
-    PlaySound(credit);
+    audio->playSound("credit");
   }
 
   int dx = 0, dy = 0;

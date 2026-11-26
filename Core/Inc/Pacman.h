@@ -7,13 +7,12 @@
 
 class Pacman : public Entity {
   
-  Audio audio;
-  Sound credit = { 0 };
+  Audio* audio;
   
   void handleInput();
 
   public:
-    Pacman(Vector2 startPos, float radius, float speed);
+    Pacman(Vector2 startPos, float radius, float speed, Audio* audio);
     void update(int map[21][21], int tileSize, Score &score);
     void draw();
 };

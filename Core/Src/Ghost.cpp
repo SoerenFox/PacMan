@@ -8,14 +8,12 @@
 #include <iostream>
 
 // Constructor: Initializes Ghost with position, radius, speed, color, and sets initial direction
-Ghost::Ghost(Vector2 startPos, float radius, float speed, Color color) : Entity(startPos, radius, speed), bodyColor(color) {
+Ghost::Ghost(Vector2 startPos, float radius, float speed, Color color, Audio* audio) : Entity(startPos, radius, speed), audio(audio), bodyColor(color) {
   currentDirection = Direction::UP;
 }
 
 // Updates the ghost's movement and sound state
 void Ghost::update(Vector2 destination, int map[21][21], int tileSize) {
-  if (!IsSoundReady(chasing)) chasing = LoadSound("sounds/siren_1.wav");
-  if (!IsSoundReady(scattering)) scattering = LoadSound("sounds/regsiren.mp3");
   bool isAligned = (fmod(position.x - tileSize / 2.0f, tileSize) == 0) && (fmod(position.y - tileSize / 2.0f, tileSize) == 0);
 
   int tileX = static_cast<int>(position.x / tileSize);
@@ -36,12 +34,10 @@ void Ghost::update(Vector2 destination, int map[21][21], int tileSize) {
   if (chaseMode != prevChaseMode) {
     if (chaseMode) {
       // Play sound for switching to chase mode
-      SetSoundVolume(chasing, audio.getVolume());
-      PlaySound(chasing);
+      audio->playSound("siren");
     } else {
       // Play sound for switching to scatter mode
-      SetSoundVolume(scattering, audio.getVolume());
-      PlaySound(scattering);
+      audio->playSound("regsiren");
     }
   }
 

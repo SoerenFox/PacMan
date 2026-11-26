@@ -1,7 +1,7 @@
 #include "Clyde.h"
 
 // Constructor: Initializes Clyde with position, radius, and speed
-Clyde::Clyde(Vector2 startPos, float radius, float speed) : Ghost(startPos, radius, speed, ORANGE) {}
+Clyde::Clyde(Vector2 startPos, float radius, float speed, Audio* audio) : Ghost(startPos, radius, speed, ORANGE, audio) {}
 
 // Returns the target position for Clyde (chases Pacman if far, else goes to corner)
 Vector2 Clyde::getTarget(Vector2 pacmanPosition, Direction direction, Vector2 blinkyPosition) {

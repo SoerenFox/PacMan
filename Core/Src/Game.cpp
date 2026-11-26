@@ -5,15 +5,13 @@
 #include <ctime>
 
 // Game constructor: initializes map, pacman, ghosts, audio, and random seed
-Game::Game() : pacman({ map.tileSize * 10 + map.tileSize / 2.0f, map.tileSize * 14 + map.tileSize / 2.0f }, 18.0f, 4.0f){
+Game::Game() : audio(), pacman({ map.tileSize * 10 + map.tileSize / 2.0f, map.tileSize * 14 + map.tileSize / 2.0f }, 18.0f, 4.0f, &audio), display(&audio){
   Vector2 startPosGhosts = { map.tileSize * 10 + map.tileSize / 2.0f, map.tileSize * 7 + map.tileSize / 2.0f };
-  ghosts.push_back(new Blinky(startPosGhosts, 16.0f, 4.0f));
-  ghosts.push_back(new Pinky(startPosGhosts, 16.0f, 4.0f));
-  ghosts.push_back(new Inky(startPosGhosts, 16.0f, 4.0f));
-  ghosts.push_back(new Clyde(startPosGhosts, 16.0f, 4.0f));       
+  ghosts.push_back(new Blinky(startPosGhosts, 16.0f, 4.0f, &audio));
+  ghosts.push_back(new Pinky(startPosGhosts, 16.0f, 4.0f, &audio));
+  ghosts.push_back(new Inky(startPosGhosts, 16.0f, 4.0f, &audio));
+  ghosts.push_back(new Clyde(startPosGhosts, 16.0f, 4.0f, &audio));
   
-  audio.setVolume(0.5f); // Set default volume
-  float volume = audio.getVolume(); // Initialize volume
   srand(static_cast<unsigned int>(time(nullptr))); // random seed
 }
 
@@ -73,13 +71,13 @@ void Game::reset(){
   for (auto ghost : ghosts) delete ghost;
   ghosts.clear();
   map.reset(); 
-  pacman = Pacman({ map.tileSize * 10 + map.tileSize / 2.0f, map.tileSize * 14 + map.tileSize / 2.0f }, 18.0f, 4.0f);
+  pacman = Pacman({ map.tileSize * 10 + map.tileSize / 2.0f, map.tileSize * 14 + map.tileSize / 2.0f }, 18.0f, 4.0f, &audio);
 
   Vector2 startPosGhosts = { map.tileSize * 10 + map.tileSize / 2.0f, map.tileSize * 7 + map.tileSize / 2.0f };
-  ghosts.push_back(new Blinky(startPosGhosts, 16.0f, 4.0f));
-  ghosts.push_back(new Pinky(startPosGhosts, 16.0f, 4.0f));
-  ghosts.push_back(new Inky(startPosGhosts, 16.0f, 4.0f));
-  ghosts.push_back(new Clyde(startPosGhosts, 16.0f, 4.0f));
+  ghosts.push_back(new Blinky(startPosGhosts, 16.0f, 4.0f, &audio));
+  ghosts.push_back(new Pinky(startPosGhosts, 16.0f, 4.0f, &audio));
+  ghosts.push_back(new Inky(startPosGhosts, 16.0f, 4.0f, &audio));
+  ghosts.push_back(new Clyde(startPosGhosts, 16.0f, 4.0f, &audio));
 }
 
 // Runs the main menu and handles state transitions
@@ -91,6 +89,7 @@ void Game::run(){
   InitWindow(map.screenHeight, map.screenHeight, "Pacman");
   InitAudioDevice();
   SetTargetFPS(60);
+  audio.loadSounds();
   gameState = GameState::MENU;
   
   while (!WindowShouldClose()){
