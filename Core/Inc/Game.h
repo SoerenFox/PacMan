@@ -15,6 +15,7 @@
 #include <vector>
 
 #define LEADERBOARD_PATH "leaderboard.txt"
+#define ICON_PATH "Assets/Images/icon.png"
 
 class Game {
   Audio audio;

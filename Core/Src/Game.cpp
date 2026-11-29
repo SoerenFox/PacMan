@@ -89,6 +89,11 @@ void Game::run(){
   InitWindow(map.screenHeight, map.screenHeight, "Pacman");
   InitAudioDevice();
   SetTargetFPS(60);
+
+  Image icon = LoadImage(ICON_PATH);
+  SetWindowIcon(icon);
+  UnloadImage(icon);
+
   audio.loadSounds();
   gameState = GameState::MENU;
   
